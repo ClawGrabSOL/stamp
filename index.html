@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$STAMP — GWS Record Attempt</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .logo {
+            width: 280px;
+            height: 280px;
+            margin-bottom: 48px;
+        }
+
+        .badge {
+            display: inline-block;
+            border: 1px solid #fff;
+            padding: 8px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 8vw, 64px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: clamp(16px, 3vw, 24px);
+            font-weight: 300;
+            color: #888;
+            margin-bottom: 60px;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-value {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(48px, 12vw, 96px);
+            font-weight: 700;
+            line-height: 1;
+            min-width: 120px;
+        }
+
+        .countdown-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .separator {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(48px, 12vw, 96px);
+            font-weight: 700;
+            color: #333;
+            line-height: 1;
+        }
+
+        .fees-section {
+            margin-bottom: 40px;
+        }
+
+        .fees-label {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .fees-value {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(36px, 8vw, 72px);
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .twitter-link {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 12px 32px;
+            border: 2px solid #fff;
+            margin-bottom: 60px;
+            transition: all 0.2s;
+        }
+
+        .twitter-link:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .ticker {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            color: #000;
+            padding: 12px 0;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            overflow: hidden;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            padding: 0 48px;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 600px) {
+            .countdown {
+                gap: 12px;
+            }
+            .countdown-value {
+                min-width: 70px;
+            }
+            .separator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="logo.jpg" alt="$STAMP" class="logo">
+    
+    <div class="badge">GWS Record Attempt</div>
+    
+    <h1>The Most Expensive<br>Digital Stamp</h1>
+    
+    <p class="subtitle">History in the making</p>
+    
+    <div class="countdown">
+        <div class="countdown-item">
+            <span class="countdown-value" id="hours">24</span>
+            <span class="countdown-label">Hours</span>
+        </div>
+        <span class="separator">:</span>
+        <div class="countdown-item">
+            <span class="countdown-value" id="minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+        </div>
+        <span class="separator">:</span>
+        <div class="countdown-item">
+            <span class="countdown-value" id="seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+        </div>
+    </div>
+    
+    <a href="https://x.com/StampSol" target="_blank" class="twitter-link">@StampSol</a>
+    
+    <div class="ticker">
+        <div class="ticker-content">
+            <span class="ticker-item">$STAMP — WORLD RECORD ATTEMPT</span>
+            <span class="ticker-item">MOST EXPENSIVE DIGITAL STAMP</span>
+            <span class="ticker-item">$STAMP — WORLD RECORD ATTEMPT</span>
+            <span class="ticker-item">MOST EXPENSIVE DIGITAL STAMP</span>
+            <span class="ticker-item">$STAMP — WORLD RECORD ATTEMPT</span>
+            <span class="ticker-item">MOST EXPENSIVE DIGITAL STAMP</span>
+            <span class="ticker-item">$STAMP — WORLD RECORD ATTEMPT</span>
+            <span class="ticker-item">MOST EXPENSIVE DIGITAL STAMP</span>
+        </div>
+    </div>
+
+    <script>
+        // Countdown - Fixed end time: Feb 27, 2026 at 5:00 PM EST
+        // This is the same for everyone, doesn't reset on refresh
+        const endTime = new Date('2026-02-27T17:00:00-05:00').getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const remaining = endTime - now;
+            
+            if (remaining <= 0) {
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const hours = Math.floor(remaining / (1000 * 60 * 60));
+            const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+// removed fees counter
+    </script>
+</body>
+</html>
